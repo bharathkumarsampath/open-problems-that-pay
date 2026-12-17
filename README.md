@@ -2,14 +2,15 @@
 
 A catalogue of open problems that carry a cash prize, kept as a dataset rather than a blog post.
 
-**17 entries across 4 categories, all verified on 2026-12-17.** Every row carries the URL of the awarding body's own page and the date that page was last read.
+**23 entries across 5 categories, all verified on 2026-12-17.** Every row carries the URL of the awarding body's own page and the date that page was last read.
 
 | Category | Entries |
 |---|---|
 | Mathematics | 7 |
 | Research prizes | 6 |
-| Security and model-safety bounties | 2 |
-| Data-science and forecasting competitions | 2 |
+| Security and model-safety bounties | 5 |
+| Data-science and forecasting competitions | 4 |
+| Paid open-source bounties | 1 |
 
 ## The data
 
@@ -20,8 +21,9 @@ A catalogue of open problems that carry a cash prize, kept as a dataset rather t
 | `id` | stable identifier, never reused |
 | `category` | mathematics, research-prize, security-bounty, data-science, open-source |
 | `problem` | the problem or competition, as the awarding body names it |
-| `prize_amount_usd` | the top of the published figure, as a number, for sorting |
-| `prize_note` | the figure as the page states it, including bands and totals |
+| `prize_amount` | the headline figure as a number, for sorting |
+| `currency` | USD or EUR, as the page states it. No conversion is applied anywhere |
+| `prize_note` | the figure as the page states it, including bands, averages and totals |
 | `eligibility` | who may enter: publication rules, team limits, country restrictions |
 | `deadline` | a date, or `standing` for a perpetual prize |
 | `submission` | what a submission actually is, in one sentence |
@@ -40,11 +42,12 @@ A catalogue of open problems that carry a cash prize, kept as a dataset rather t
 ## What is deliberately not in here
 
 - **Apple Security Bounty.** The programme page is public but renders its amounts in a way that could not be read, so no figure could be verified. It goes in when a page states one.
-- **Google's VRP, Anthropic's disclosure programme, HackerOne's Internet Bug Bounty.** The pages fetched are JavaScript applications that returned no text. No amount, no row.
-- **Kaggle competitions.** The competition index is a JavaScript application as well; individual competitions would need one fetch each.
-- **Paid open-source bounty boards.** The two checked either publish no prize figure on their own site or are defunct.
+- **Google's AI Vulnerability Reward Program.** The rules page is a JavaScript application that returned no text. Its published categories are per-report and no figure was readable.
+- **HackerOne's Internet Bug Bounty, Cantina, Superteam Earn, CrunchDAO.** Either the page returned nothing readable or the only figures available came from an aggregator rather than the programme. A ceiling quoted by a third party is not a source.
+- **Kaggle competitions.** The index is a JavaScript application; individual competitions would need one fetch each.
+- **Crypto bounty ceilings from aggregator counts.** Where a figure exists only in an aggregator's summary, it stays out, however large it is.
 
-Four categories are seeded and two are thin: security has two entries, and paid open-source bounties have none. The next pass adds those, with the same rule: the awarding body's page or nothing.
+Two categories remain thin: paid open-source bounties has a single entry, Opire, and security is five entries deep. The next pass adds those one programme page at a time, with the same rule: the awarding body's page or nothing.
 
 ## Contributing
 
