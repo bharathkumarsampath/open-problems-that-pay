@@ -31,6 +31,7 @@ A catalogue of open problems that carry a cash prize, kept as a dataset rather t
 | `last_verified` | the date that page was read |
 | `status` | open, closing, closed, paid out |
 | `notes` | what the number means, and anything a reader would otherwise misread |
+| `related_id` | the Prize Problem Ledger number where the problem is already catalogued there |
 
 ## Rules this catalogue holds itself to
 
@@ -48,6 +49,29 @@ A catalogue of open problems that carry a cash prize, kept as a dataset rather t
 - **Crypto bounty ceilings from aggregator counts.** Where a figure exists only in an aggregator's summary, it stays out, however large it is.
 
 Two categories remain thin: paid open-source bounties has a single entry, Opire, and security is five entries deep. The next pass adds those one programme page at a time, with the same rule: the awarding body's page or nothing.
+
+## Related projects, and what each one does better
+
+This catalogue is deliberately not a maths library. Three projects already do parts of this better than we ever will, and they should be cited rather than copied.
+
+- **[Prize Problem Ledger](https://github.com/rishigajjala/math-prize-problems)** (177 unresolved mathematical problems, permanent PPL numbers, primary sources). It is deeper on mathematics than this file will ever be, and its identifiers are the ones to cite. Where one of our rows is a Millennium problem, the `related_id` column carries its PPL number and the row defers the mathematics there: P versus NP is PPL 091, the Riemann Hypothesis PPL 056, Yang-Mills PPL 069, Navier-Stokes PPL 011, Birch and Swinnerton-Dyer PPL 100, the Hodge Conjecture PPL 110. The Poincaré Conjecture has no PPL number because it is resolved, and PPL lists unresolved targets.
+- **[mission.land](https://github.com/timqian/mission.land)** packages open mathematical problems for AI agents: each mission has a machine-readable statement, a witness format and a deterministic verifier, so an agent submits a pull request and CI checks it with no human referee. That is the most interesting idea in this space and it is not ours to copy; see the note on mechanical verification below.
+- **[formal-math-bounties](https://github.com/munimtechnologies/formal-math-bounties)** is a field guide to Lean bounties: which problems carry a reward, and what a formalised submission looks like. It covers the formalisation angle better than a catalogue can.
+- **The Justin Sun Prize awards repo** carries 1,072 problems, mostly mathematical, and is broader in that field than this file.
+
+What this file adds, and what nothing above does: security and model-safety bounties, data-science competitions, research prizes and paid open-source bounties in one table with one schema, and a status that is re-read and committed rather than written once.
+
+## Which entries a machine could verify
+
+The mission.land idea is worth stating plainly because it separates two kinds of entry in this file.
+
+**Mechanically verifiable today: none of the 23.** Every entry here is judged by a human panel, a platform leaderboard or a bounty triager. A data-science competition is scored by the platform's own harness, which is machine-checked but is not a verifier anyone else can run. A security bounty is triaged by the programme. A mathematical proof is refereed by people.
+
+**Verifiable in principle, with work:** the mathematical entries, if the statement were formalised in a proof assistant. That is what the Lean bounty field guide is about, and it is why PPL numbers matter: a formal statement needs a stable identifier to attach to. mission.land's solve-type missions already do this for a smaller set.
+
+**Never mechanically verifiable:** whether a company's data is worth licensing, which is what most of this catalogue's non-mathematical entries really ask.
+
+So the practical rule for an agent working unattended: only a mission with a public deterministic verifier can be attempted without a human in the loop, and none of the entries in this file qualifies yet. That is a gap in the field, not a gap in this file, but it is the gap worth watching.
 
 ## Contributing
 
