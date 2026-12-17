@@ -2,12 +2,12 @@
 
 A catalogue of open problems that carry a cash prize, kept as a dataset rather than a blog post.
 
-**23 entries across 5 categories, all verified on 2026-12-17.** Every row carries the URL of the awarding body's own page and the date that page was last read.
+**29 entries across 5 categories, all verified on 2026-12-17.** Every row carries the URL of the awarding body's own page and the date that page was last read.
 
 | Category | Entries |
 |---|---|
 | Mathematics | 7 |
-| Research prizes | 6 |
+| Research prizes | 12 |
 | Security and model-safety bounties | 5 |
 | Data-science and forecasting competitions | 4 |
 | Paid open-source bounties | 1 |
@@ -50,6 +50,12 @@ A catalogue of open problems that carry a cash prize, kept as a dataset rather t
 - **Crypto bounty ceilings from aggregator counts.** Where a figure exists only in an aggregator's summary, it stays out, however large it is.
 
 Two categories remain thin: paid open-source bounties has a single entry, Opire, and security is five entries deep. The next pass adds those one programme page at a time, with the same rule: the awarding body's page or nothing.
+
+## One source class worth naming
+
+[India Grants](https://indiagrants.org/) is a curated directory of Indian and international funding open to researchers in India. Its rows are in this file only where the money is an award or prize an individual or a small team can take: the Infosys Prize, the three Breakthrough Prizes, the ICTP-IMU Ramanujan Prize, the IUPAC-Soong Prize, the Future For Nature Award and the Tamil Nadu Scientists Award. Its 460 individual and 74 team listings are otherwise grants, fellowships and travel support, which fund work rather than reward a solved problem, and those are deliberately not here.
+
+It also happens to be the most pullable source in this file: `https://indiagrants.org/data.zip` is a zip of `institutions.csv` and `grants.csv` under CC BY-SA 4.0, with a deadline, an eligibility line, an amount and a currency on every row, and a JSON API at `/api/grants/`. Its `last_verified_at` field is the same idea as this file's `last_verified`.
 
 ## The prize and the payer are different things
 
