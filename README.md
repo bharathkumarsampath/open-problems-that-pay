@@ -31,6 +31,7 @@ A catalogue of open problems that carry a cash prize, kept as a dataset rather t
 | `last_verified` | the date that page was read |
 | `status` | open, closing, closed, paid out |
 | `notes` | what the number means, and anything a reader would otherwise misread |
+| `payer` | who puts up the money, which is not always who lists it |
 | `related_id` | the Prize Problem Ledger number where the problem is already catalogued there |
 
 ## Rules this catalogue holds itself to
@@ -49,6 +50,12 @@ A catalogue of open problems that carry a cash prize, kept as a dataset rather t
 - **Crypto bounty ceilings from aggregator counts.** Where a figure exists only in an aggregator's summary, it stays out, however large it is.
 
 Two categories remain thin: paid open-source bounties has a single entry, Opire, and security is five entries deep. The next pass adds those one programme page at a time, with the same rule: the awarding body's page or nothing.
+
+## The prize and the payer are different things
+
+`prize_amount` is what is on offer; `payer` is who funds it. They are separate columns because a platform that hosts a list is usually not the party paying: HackerOne and Bugcrowd administer programmes that Anthropic and OpenAI fund, Immunefi administers vault-funded bounties that the protocol funds, XPRIZE administers prizes that a named foundation funds, and DrivenData administers competitions that a host lab funds. Where the split matters, the `notes` column says which part the platform does. Where the payer genuinely could not be established from the page, the row says so rather than leaving the column blank.
+
+The same rule governs the cross-references: where a PPL number carries the mathematics, our row carries the prize terms and the payer, and the PPL record carries the problem and its references. Neither file has to restate the other.
 
 ## Related projects, and what each one does better
 
